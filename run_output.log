@@ -1,0 +1,112 @@
+Using device: cpu
+Loading all months (month-by-month to conserve memory) ...
+  2023-01: 55,494 rows
+  2023-02: 46,750 rows
+  2023-03: 40,645 rows
+  2023-04: 49,986 rows
+  2023-05: 52,345 rows
+  2023-06: 29,047 rows
+  2023-07: 28,091 rows
+  2023-08: 35,327 rows
+  2023-09: 41,281 rows
+  2023-10: 35,119 rows
+  2023-11: 40,586 rows
+  2023-12: 51,278 rows
+  2024-01: 52,383 rows
+  2024-02: 51,462 rows
+  2024-03: 44,327 rows
+  2024-04: 43,599 rows
+  2024-05: 42,617 rows
+  2024-06: 27,974 rows
+  2024-07: 31,870 rows
+  2024-08: 30,562 rows
+  2024-09: 43,032 rows
+  2024-10: 46,220 rows
+  2024-11: 45,547 rows
+  2024-12: 51,623 rows
+  2025-01: 50,887 rows
+  2025-02: 69,021 rows
+  2025-03: 55,614 rows
+  2025-04: 48,375 rows
+  2025-05: 47,854 rows
+  2025-06: 35,636 rows
+  2025-07: 35,896 rows
+  2025-08: 44,335 rows
+Concatenating ...
+Merged dataset: (1404783, 9)
+Date range: 2023-01-02 00:00:00 — 2025-08-30 00:00:00
+Unique locations: 5147
+Unique dates    : 972
+
+         Rainf_tavg   Wind_f_inst  ...  LWdown_f_tavg  Wind_dir_p1000
+count  1.404783e+06  1.404783e+06  ...   1.404783e+06    1.404783e+06
+mean   0.000000e+00  3.710400e+00  ...   2.876701e+02    8.758000e-01
+std    1.000000e-04  1.855200e+00  ...   7.842700e+01    8.850450e+01
+min    0.000000e+00  1.574000e-01  ...   8.768680e+01   -1.800000e+02
+25%    0.000000e+00  2.338800e+00  ...   2.329310e+02   -7.035750e+01
+50%    0.000000e+00  3.402800e+00  ...   2.958933e+02    1.921200e+00
+75%    0.000000e+00  4.748100e+00  ...   3.428888e+02    7.197840e+01
+max    1.800000e-03  1.796480e+01  ...   4.835883e+02    1.800000e+02
+
+[8 rows x 6 columns]
+Feature columns: ['lat_norm', 'lon_norm', 'doy_sin', 'doy_cos', 'Rainf_tavg', 'Wind_f_inst', 'Psurf_f_inst', 'SWdown_f_tavg', 'LWdown_f_tavg', 'Wind_dir_p1000']
+Dataset after 7-day join: (915133, 17)
+Sample date range (features): 2023-01-02 00:00:00 — 2025-08-23 00:00:00
+Train samples : 504,857
+Val   samples : 162,638
+Test  samples : 247,638
+Total         : 915,133
+
+Used for training  : 400,000
+Used for validation: 100,000
+Used for test      : 247,638
+
+Scaling complete.
+HurricaneMLP(
+  (net): Sequential(
+    (0): Linear(in_features=10, out_features=256, bias=True)
+    (1): BatchNorm1d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+    (2): ReLU()
+    (3): Dropout(p=0.3, inplace=False)
+    (4): Linear(in_features=256, out_features=128, bias=True)
+    (5): BatchNorm1d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+    (6): ReLU()
+    (7): Dropout(p=0.3, inplace=False)
+    (8): Linear(in_features=128, out_features=64, bias=True)
+    (9): BatchNorm1d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+    (10): ReLU()
+    (11): Dropout(p=0.2, inplace=False)
+    (12): Linear(in_features=64, out_features=4, bias=True)
+  )
+)
+
+Trainable parameters: 45,124
+Epoch   1/150  train_MSE=0.84816  val_MSE=0.77626
+Epoch  10/150  train_MSE=0.75760  val_MSE=0.75743
+Epoch  20/150  train_MSE=0.73622  val_MSE=0.76069
+Early stopping triggered at epoch 23
+
+Best validation MSE: 0.75653
+Saved training_curve.png
+Prediction shape: (247638, 4)
+True shape      : (247638, 4)
+                 Target       RMSE        MAE       R²
+Rainf_tavg (kg m⁻² s⁻¹)   0.000054   0.000023 0.183142
+    Wind_f_inst (m s⁻¹)   1.620540   1.242878 0.203022
+      Psurf_f_inst (Pa) 649.316925 468.915619 0.851420
+     Wind_dir_p1000 (°)  82.673790  67.918068 0.122743
+Saved true_vs_predicted.png
+Saved model_test_predictions.csv  (247,638 rows)
+============================================================
+FINAL TEST-SET PERFORMANCE SUMMARY
+============================================================
+                 Target       RMSE        MAE       R²
+Rainf_tavg (kg m⁻² s⁻¹)   0.000054   0.000023 0.183142
+    Wind_f_inst (m s⁻¹)   1.620540   1.242878 0.203022
+      Psurf_f_inst (Pa) 649.316925 468.915619 0.851420
+     Wind_dir_p1000 (°)  82.673790  67.918068 0.122743
+============================================================
+Total training instances used : 400,000
+Total validation instances    : 100,000
+Total test instances          : 247,638
+Grand total (feature rows)    : 747,638
